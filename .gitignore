@@ -1,0 +1,11 @@
+# Ignore the Wi‑Fi disconnect fake icon script (private/test file)
+wifidisconnfakeicon.py
+
+# Python cache and common artifacts
+__pycache__/
+*.pyc
+
+# Editor and env
+.vscode/
+.env
+.DS_Store
