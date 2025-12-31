@@ -8,6 +8,8 @@ import subprocess
 import sys
 import os
 from pathlib import Path
+from tkinter import filedialog
+import tkinter as tk
 
 
 def find_libreoffice():
@@ -94,22 +96,31 @@ def convert_odt_to_docx(input_file, output_dir=None):
         return None
 
 
+def select_output_folder():
+    """Open a dialog to select the output folder."""
+    root = tk.Tk()
+    root.withdraw()  # Hide the main window
+    root.attributes('-topmost', True)  # Bring dialog to front
+    
+    folder_path = filedialog.askdirectory(
+        title="Select Output Folder for Converted Files"
+    )
+    
+    root.destroy()
+    return folder_path
+
+
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python odtotdocx.py <input.odt> [output_directory]")
+        print("Usage: python odtotdocx.py <input.odt> [more_files.odt]")
         print("\nExamples:")
         print("  python odtotdocx.py document.odt")
-        print("  python odtotdocx.py document.odt C:\\Output")
+        print("  python odtotdocx.py document1.odt document2.odt")
         print("  python odtotdocx.py *.odt")
         sys.exit(1)
     
-    input_files = sys.argv[1:-1] if len(sys.argv) > 2 else [sys.argv[1]]
-    output_dir = sys.argv[-1] if len(sys.argv) > 2 and os.path.isdir(sys.argv[-1]) else None
-    
-    # Handle wildcards on Windows
-    if len(sys.argv) == 2:
-        input_files = [sys.argv[1]]
-        output_dir = None
+    # Get all input files from command line arguments
+    input_files = sys.argv[1:]
     
     # Expand glob patterns
     from glob import glob
@@ -120,6 +131,16 @@ def main():
             expanded_files.extend(matches)
         else:
             expanded_files.append(pattern)
+    
+    # Ask user to select output folder
+    print("Please select the output folder...")
+    output_dir = select_output_folder()
+    
+    if not output_dir:
+        print("No folder selected. Exiting.")
+        sys.exit(1)
+    
+    print(f"Output folder: {output_dir}\n")
     
     success_count = 0
     fail_count = 0
