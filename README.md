@@ -15,9 +15,13 @@ Resize and compress a single image.
 - Quick steps: `python compressImage.py input.jpg output.jpg --width 1024`.
 
 ## editpdf.py
-Remove or insert pages in PDFs.
-- Dependencies: `pip install pypdf`
-- Quick steps: `python editpdf.py remove input.pdf 2,4` (removes pages 2 and 4).
+Remove or insert pages in PDFs, via a native GUI or the command line.
+- Dependencies: `python3 -m pip install --user pypdf`
+- GUI: `python3 editpdf.py`
+- Remove: `python3 editpdf.py remove input.pdf -p 2,4` (writes `input_edited.pdf`)
+- Insert: `python3 editpdf.py add input.pdf --insert appendix.pdf --at 3 -p 1-2`
+- `-o/--output` sets the destination, `--password` opens protected PDFs, `--overwrite` replaces an existing output.
+- On macOS, prefer `python3.14` (Tk 9.1) over `/usr/bin/python3` (unsupported Tk 8.5).
 
 ## imagetotext.py
 Extract text (OCR) from images. GUI/CLI variants may be present.
